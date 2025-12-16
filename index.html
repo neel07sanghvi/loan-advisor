@@ -1,0 +1,1488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Property Loan Advisor</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            opacity: 0.95;
+            font-size: 16px;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .input-section {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        .input-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .form-group input, .form-group select {
+            padding: 12px 15px;
+            border: 2px solid #dee2e6;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s;
+            background: white;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .hint {
+            font-size: 12px;
+            color: #6c757d;
+            margin-top: 5px;
+        }
+
+        .calculate-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .calculate-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .results-section {
+            display: none;
+        }
+
+        .results-section.show {
+            display: block;
+        }
+
+        .loan-summary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        .loan-summary h2 {
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        .loan-amount {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .suggestion-box {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+            border-left: 4px solid #ffc107;
+        }
+
+        .suggestion-box p {
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .breakdown-section {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+        }
+
+        .breakdown-section h3 {
+            color: #667eea;
+            font-size: 22px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .code-box {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            overflow-x: auto;
+        }
+
+        .code-box .line {
+            margin: 5px 0;
+        }
+
+        .code-box .indent {
+            margin-left: 20px;
+        }
+
+        .code-box .separator {
+            color: #a0aec0;
+        }
+
+        .code-box .highlight {
+            color: #48bb78;
+            font-weight: 600;
+        }
+
+        .code-box .negative {
+            color: #fc8181;
+        }
+
+        .code-box .label {
+            color: #90cdf4;
+        }
+
+        .step-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            border-left: 4px solid #667eea;
+        }
+
+        .step-card h4 {
+            color: #667eea;
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+
+        .year-table {
+            width: 100%;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            border-collapse: collapse;
+        }
+
+        .year-table thead {
+            background: #667eea;
+            color: white;
+        }
+
+        .year-table th {
+            padding: 15px;
+            text-align: left;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .year-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #e9ecef;
+            font-size: 13px;
+        }
+
+        .year-table tr:hover {
+            background: #f8f9fa;
+        }
+
+        .year-table .year-col {
+            font-weight: 600;
+            color: #667eea;
+        }
+
+        .positive {
+            color: #28a745;
+            font-weight: 600;
+        }
+
+        .negative {
+            color: #dc3545;
+            font-weight: 600;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .summary-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            border: 2px solid #e9ecef;
+        }
+
+        .summary-card .label {
+            font-size: 12px;
+            color: #6c757d;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        .summary-card .value {
+            font-size: 24px;
+            font-weight: 700;
+            color: #333;
+        }
+
+        .highlight-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .highlight-box h4 {
+            color: #856404;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        .highlight-box .formula {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+        }
+
+        .comparison-section {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+        }
+
+        .comparison-section h3 {
+            color: #667eea;
+            font-size: 22px;
+            margin-bottom: 20px;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .comparison-card {
+            background: white;
+            border: 2px solid #dee2e6;
+            border-radius: 12px;
+            padding: 25px;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .comparison-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .comparison-card.selected {
+            border-color: #2196f3;
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.2);
+        }
+
+        .comparison-card.selected::before {
+            content: "YOUR CHOICE";
+            position: absolute;
+            top: -12px;
+            right: 20px;
+            background: #2196f3;
+            color: white;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .comparison-card.recommended {
+            border-color: #28a745;
+            background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+            box-shadow: 0 0 0 3px rgba(40, 167, 69, 0.2);
+        }
+
+        .comparison-card.recommended::after {
+            content: "⭐ BEST OPTION";
+            position: absolute;
+            top: -12px;
+            left: 20px;
+            background: #28a745;
+            color: white;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .comparison-card.selected.recommended::before {
+            right: auto;
+            left: 145px;
+        }
+
+        .comparison-card.selected.recommended {
+            border-color: #28a745;
+            background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+            box-shadow: 0 0 0 4px rgba(40, 167, 69, 0.3);
+        }
+
+        .comparison-card h4 {
+            color: #667eea;
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+
+        .comparison-card .stat-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #f0f0f0;
+            font-size: 13px;
+        }
+
+        .comparison-card .stat-row:last-child {
+            border-bottom: none;
+        }
+
+        .comparison-card .stat-label {
+            color: #666;
+        }
+
+        .comparison-card .stat-value {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .pros-cons-section {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+        }
+
+        .pros-cons-section h3 {
+            color: #667eea;
+            font-size: 22px;
+            margin-bottom: 20px;
+        }
+
+        .pros-cons-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .pros-box, .cons-box {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        .pros-box {
+            border: 2px solid #28a745;
+        }
+
+        .cons-box {
+            border: 2px solid #dc3545;
+        }
+
+        .pros-box h4 {
+            color: #28a745;
+            font-size: 18px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .cons-box h4 {
+            color: #dc3545;
+            font-size: 18px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .pros-box ul, .cons-box ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .pros-box li, .cons-box li {
+            padding: 10px 0;
+            font-size: 14px;
+            line-height: 1.6;
+            display: flex;
+            align-items: start;
+            gap: 10px;
+        }
+
+                    .pros-box li::before {
+            content: "✓";
+            color: #28a745;
+            font-weight: bold;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .cons-box li::before {
+            content: "✗";
+            color: #dc3545;
+            font-weight: bold;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .strategy-comparison {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+        }
+
+        .strategy-comparison h3 {
+            color: #667eea;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        .strategy-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-top: 25px;
+        }
+
+        .strategy-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            border: 3px solid #dee2e6;
+            position: relative;
+        }
+
+        .strategy-card.winner {
+            border-color: #28a745;
+            background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+        }
+
+        .strategy-card.winner::before {
+            content: "🏆 WINNER";
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #28a745;
+            color: white;
+            padding: 8px 24px;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: 700;
+            box-shadow: 0 5px 15px rgba(40, 167, 69, 0.4);
+        }
+
+        .strategy-card h4 {
+            font-size: 22px;
+            color: #667eea;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .strategy-card.winner h4 {
+            color: #155724;
+        }
+
+        .wealth-display {
+            background: rgba(102, 126, 234, 0.1);
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .strategy-card.winner .wealth-display {
+            background: rgba(40, 167, 69, 0.2);
+        }
+
+        .wealth-display .label {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .wealth-display .amount {
+            font-size: 36px;
+            font-weight: 700;
+            color: #667eea;
+        }
+
+        .strategy-card.winner .wealth-display .amount {
+            color: #28a745;
+        }
+
+        .strategy-details {
+            margin-top: 20px;
+        }
+
+        .detail-item {
+            padding: 12px 0;
+            border-bottom: 1px solid #e9ecef;
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+        }
+
+        .detail-item:last-child {
+            border-bottom: none;
+        }
+
+        .detail-label {
+            color: #666;
+        }
+
+        .detail-value {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .comparison-insight {
+            background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+            border: 3px solid #ffc107;
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 25px;
+        }
+
+        .comparison-insight h4 {
+            color: #856404;
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+
+        .comparison-insight .gain {
+            font-size: 42px;
+            font-weight: 700;
+            color: #28a745;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .comparison-insight ul {
+            list-style: none;
+            padding: 0;
+            margin-top: 15px;
+        }
+
+        .comparison-insight li {
+            padding: 10px 0;
+            font-size: 15px;
+            line-height: 1.6;
+            color: #856404;
+            display: flex;
+            align-items: start;
+            gap: 10px;
+        }
+
+        .comparison-insight li::before {
+            content: "💡";
+            flex-shrink: 0;
+        }
+
+        @media (max-width: 968px) {
+            .strategy-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .input-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .summary-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .pros-cons-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏢 Smart Property Loan Calculator</h1>
+            <p>Get detailed breakdown with complete tax benefit analysis</p>
+        </div>
+
+        <div class="content">
+            <div class="input-section">
+                <div class="input-grid">
+                    <div class="form-group">
+                        <label>💰 Property Price (₹)</label>
+                        <input type="number" id="propertyPrice" value="5804000" step="100000">
+                        <div class="hint">Total cost of the property</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>🏠 Monthly Rent (₹)</label>
+                        <input type="number" id="monthlyRent" value="39000" step="1000">
+                        <div class="hint">Expected monthly rental income</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>📈 Interest Rate (% p.a.)</label>
+                        <input type="number" id="interestRate" value="10.5" step="0.1">
+                        <div class="hint">Annual interest rate on loan</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>⏱️ Loan Tenure (Years)</label>
+                        <select id="loanTenure">
+                            <option value="5">5 Years</option>
+                            <option value="7">7 Years</option>
+                            <option value="10" selected>10 Years</option>
+                            <option value="15">15 Years</option>
+                            <option value="20">20 Years</option>
+                        </select>
+                        <div class="hint">Choose your loan period</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>💼 Your Tax Bracket (%)</label>
+                        <select id="taxBracket">
+                            <option value="0">0% - No Tax</option>
+                            <option value="5">5% - Income ₹2.5L-₹5L</option>
+                            <option value="20">20% - Income ₹5L-₹10L</option>
+                            <option value="30" selected>30% - Income Above ₹10L</option>
+                        </select>
+                        <div class="hint">Your income tax slab</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>💵 Down Payment Available (₹)</label>
+                        <input type="number" id="downPayment" value="600000" step="100000">
+                        <div class="hint">Amount you can pay upfront</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>💰 Total Cash Available (₹)</label>
+                        <input type="number" id="totalCash" value="5800000" step="100000">
+                        <div class="hint">Total savings you have (for comparison analysis)</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>📊 Expected Investment Return (% p.a.)</label>
+                        <select id="investmentReturn">
+                            <option value="7">7% - Safe FD</option>
+                            <option value="10">10% - Conservative MF</option>
+                            <option value="12" selected>12% - Balanced MF</option>
+                            <option value="15">15% - Aggressive Equity</option>
+                        </select>
+                        <div class="hint">Expected returns if you invest instead of buying property</div>
+                    </div>
+                </div>" value="600000" step="100000">
+                        <div class="hint">Amount you can pay upfront</div>
+                    </div>
+                </div>
+
+                <button class="calculate-btn" onclick="calculate()">
+                    🚀 Calculate Detailed Breakdown
+                </button>
+            </div>
+
+            <div id="results" class="results-section"></div>
+        </div>
+    </div>
+
+    <script>
+        function formatINR(amount) {
+            return '₹' + Math.round(amount).toLocaleString('en-IN');
+        }
+
+        function calculateEMI(principal, rate, years) {
+            const monthlyRate = rate / 12 / 100;
+            const months = years * 12;
+            return principal * monthlyRate * Math.pow(1 + monthlyRate, months) / 
+                   (Math.pow(1 + monthlyRate, months) - 1);
+        }
+
+        function calculateYearlyBreakdown(principal, rate, years) {
+            const emi = calculateEMI(principal, rate, years);
+            let balance = principal;
+            const monthlyRate = rate / 12 / 100;
+            const breakdown = [];
+            
+            for (let year = 1; year <= years; year++) {
+                let yearlyInterest = 0;
+                let yearlyPrincipal = 0;
+                
+                for (let month = 1; month <= 12; month++) {
+                    const interest = balance * monthlyRate;
+                    const principalPaid = emi - interest;
+                    
+                    yearlyInterest += interest;
+                    yearlyPrincipal += principalPaid;
+                    balance -= principalPaid;
+                }
+                
+                breakdown.push({
+                    year,
+                    interest: yearlyInterest,
+                    principal: yearlyPrincipal,
+                    balance: Math.max(0, balance),
+                    emi: emi * 12
+                });
+            }
+            
+            return breakdown;
+        }
+
+        function calculate() {
+            const propertyPrice = parseFloat(document.getElementById('propertyPrice').value);
+            const monthlyRent = parseFloat(document.getElementById('monthlyRent').value);
+            const interestRate = parseFloat(document.getElementById('interestRate').value);
+            const loanTenure = parseInt(document.getElementById('loanTenure').value);
+            const taxBracket = parseFloat(document.getElementById('taxBracket').value);
+            const downPayment = parseFloat(document.getElementById('downPayment').value);
+            const totalCash = parseFloat(document.getElementById('totalCash').value);
+            const investmentReturn = parseFloat(document.getElementById('investmentReturn').value);
+
+            const loanAmount = propertyPrice - downPayment;
+            const yearlyRent = monthlyRent * 12;
+            const emi = calculateEMI(loanAmount, interestRate, loanTenure);
+            const breakdown = calculateYearlyBreakdown(loanAmount, interestRate, loanTenure);
+
+            // Month 1 calculations
+            const month1Interest = (loanAmount * interestRate / 100) / 12;
+            const month1Principal = emi - month1Interest;
+            const month1Balance = loanAmount - month1Principal;
+
+            // Year 1 tax calculations
+            const grossRent = yearlyRent;
+            const standardDeduction = grossRent * 0.30;
+            const nav = grossRent - standardDeduction;
+            const year1Interest = breakdown[0].interest;
+            const incomeFromProperty = nav - year1Interest;
+            
+            const maxLossSetOff = 200000;
+            let lossSetOff = 0;
+            let lossCarryForward = 0;
+            let taxSavings = 0;
+            
+            if (incomeFromProperty < 0) {
+                const totalLoss = Math.abs(incomeFromProperty);
+                lossSetOff = Math.min(totalLoss, maxLossSetOff);
+                lossCarryForward = totalLoss - lossSetOff;
+                taxSavings = lossSetOff * (taxBracket / 100);
+            }
+
+            const monthlyGap = emi - monthlyRent;
+            const monthlyBenefit = taxSavings / 12;
+            const effectiveMonthlyCost = monthlyGap - monthlyBenefit;
+
+            // Check alternative tenures
+            let suggestion = '';
+            if (loanTenure === 5) {
+                const emi10 = calculateEMI(loanAmount, interestRate, 10);
+                if (emi10 < emi * 0.75) {
+                    suggestion = `💡 Consider 10-year loan instead! EMI would be only ${formatINR(emi10)} (vs ${formatINR(emi)} now). Much more affordable and still get great tax benefits.`;
+                }
+            } else if (loanTenure === 10) {
+                const emi15 = calculateEMI(loanAmount, interestRate, 15);
+                const emi5 = calculateEMI(loanAmount, interestRate, 5);
+                if (monthlyGap > monthlyRent * 0.8 && emi15 < monthlyRent) {
+                    suggestion = `💡 Consider 15-year loan for even lower EMI of ${formatINR(emi15)}. Rent would almost cover it!`;
+                }
+            } else if (loanTenure === 15 || loanTenure === 20) {
+                const emi10 = calculateEMI(loanAmount, interestRate, 10);
+                suggestion = `💡 You chose ${loanTenure} years for lowest EMI. Good for cash flow! But note: 10-year loan (EMI: ${formatINR(emi10)}) would save you significant interest while still being affordable.`;
+            }
+
+            displayResults({
+                propertyPrice,
+                monthlyRent,
+                yearlyRent,
+                interestRate,
+                loanTenure,
+                taxBracket,
+                downPayment,
+                loanAmount,
+                emi,
+                breakdown,
+                month1Interest,
+                month1Principal,
+                month1Balance,
+                monthlyGap,
+                monthlyBenefit,
+                effectiveMonthlyCost,
+                grossRent,
+                standardDeduction,
+                nav,
+                year1Interest,
+                incomeFromProperty,
+                lossSetOff,
+                lossCarryForward,
+                taxSavings,
+                suggestion,
+                totalCash,
+                investmentReturn
+            });
+        }
+
+        function displayResults(data) {
+            const resultsDiv = document.getElementById('results');
+            let html = '';
+
+            // Loan Summary
+            html += `
+                <div class="loan-summary">
+                    <h2>📊 Your ${data.loanTenure}-Year Loan Summary</h2>
+                    <div class="loan-amount">${formatINR(data.loanAmount)}</div>
+                    <p>Optimal loan amount for maximum tax benefits</p>
+                    ${data.suggestion ? `
+                        <div class="suggestion-box">
+                            <p>${data.suggestion}</p>
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+
+            // Monthly Breakdown
+            html += `
+                <div class="breakdown-section">
+                    <h3>📅 MONTHLY BREAKDOWN (${data.loanTenure}-Year Loan)</h3>
+                    
+                    <h4 style="color: #667eea; margin: 20px 0 15px 0;">Month 1:</h4>
+                    <div class="code-box">
+                        <div class="line"><span class="label">EMI Payment:</span> <span class="highlight">${formatINR(data.emi)}</span></div>
+                        <div class="line indent">├─ <span class="label">Interest:</span> ${formatINR(data.month1Interest)} <span style="color: #a0aec0;">(${formatINR(data.loanAmount)} × ${data.interestRate}% ÷ 12)</span></div>
+                        <div class="line indent">└─ <span class="label">Principal:</span> ${formatINR(data.month1Principal)}</div>
+                        <div class="line" style="margin-top: 10px;"></div>
+                        <div class="line"><span class="label">Remaining Loan:</span> ${formatINR(data.month1Balance)}</div>
+                    </div>
+
+                    <h4 style="color: #667eea; margin: 20px 0 15px 0;">Your Cash Flow:</h4>
+                    <div class="code-box">
+                        <div class="line"><span class="label">Rent Received:</span> <span class="highlight">+${formatINR(data.monthlyRent)}</span></div>
+                        <div class="line"><span class="label">EMI Payment:</span> <span class="negative">-${formatINR(data.emi)}</span></div>
+                        <div class="line separator">─────────────────────────</div>
+                        <div class="line"><span class="label">Net Monthly:</span> <span class="negative">-${formatINR(data.monthlyGap)}</span> <span style="color: #a0aec0;">(from your pocket)</span></div>
+                    </div>
+
+                    <h4 style="color: #28a745; margin: 20px 0 15px 0;">But wait! Tax benefits make this better:</h4>
+                    <div class="code-box">
+                        <div class="line"><span class="label">Annual Tax Savings:</span> <span class="highlight">${formatINR(data.taxSavings)}</span></div>
+                        <div class="line"><span class="label">Monthly Benefit:</span> <span class="highlight">${formatINR(data.monthlyBenefit)}</span></div>
+                        <div class="line separator">─────────────────────────</div>
+                        <div class="line"><span class="label">Effective Monthly Cost:</span> <span class="highlight">${formatINR(data.effectiveMonthlyCost)}</span></div>
+                    </div>
+                </div>
+            `;
+
+            // Tax Deduction Magic
+            html += `
+                <div class="breakdown-section">
+                    <h3>🎯 TAX DEDUCTION MAGIC - YEAR 1</h3>
+                    <p style="color: #666; margin-bottom: 20px; font-size: 14px;">
+                        Let's break down exactly how you save taxes on this property
+                    </p>
+                    
+                    <div class="step-card">
+                        <h4>Step 1: Calculate Taxable Income (Net Annual Value)</h4>
+                        <p style="color: #666; font-size: 13px; margin-bottom: 15px;">
+                            <strong>What is this?</strong> The government allows you to deduct 30% from your gross rent automatically. This accounts for property maintenance, repairs, and other expenses.
+                        </p>
+                        <div class="code-box">
+                            <div class="line"><span class="label">Gross Annual Rent:</span> ${formatINR(data.grossRent)}</div>
+                            <div class="line" style="color: #a0aec0; font-size: 12px;">↑ Total rent you receive in a year (${formatINR(data.monthlyRent)}/month × 12)</div>
+                            <div class="line" style="margin-top: 10px;"><span class="label">Less: 30% Standard Deduction:</span> <span class="negative">-${formatINR(data.standardDeduction)}</span></div>
+                            <div class="line" style="color: #a0aec0; font-size: 12px;">↑ Government gives you 30% deduction automatically (${formatINR(data.grossRent)} × 30%)</div>
+                            <div class="line separator">─────────────────────────────────────────</div>
+                            <div class="line"><span class="label">Net Annual Value (NAV):</span> <span class="highlight">${formatINR(data.nav)}</span></div>
+                            <div class="line" style="color: #a0aec0; font-size: 12px;">↑ This is your "net rental income" after standard deduction</div>
+                        </div>
+                        <div class="highlight-box" style="margin-top: 15px; background: #e3f2fd; border-color: #2196f3;">
+                            <p style="color: #1565c0; font-size: 13px;">
+                                <strong>💡 Why 30%?</strong> The Income Tax Act assumes you spend 30% of rent on maintenance, repairs, etc. So you only pay tax on 70% of the rent.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="step-card">
+                        <h4>Step 2: Deduct Interest (This is the KEY to Tax Savings!)</h4>
+                        <p style="color: #666; font-size: 13px; margin-bottom: 15px;">
+                            <strong>What is this?</strong> For a let-out property, you can deduct the ENTIRE interest you paid on your home loan. There's NO LIMIT on this deduction!
+                        </p>
+                        <div class="code-box">
+                            <div class="line"><span class="label">NAV (from Step 1):</span> ${formatINR(data.nav)}</div>
+                            <div class="line" style="margin-top: 10px;"><span class="label">Less: Interest Paid:</span> <span class="negative">-${formatINR(data.year1Interest)}</span></div>
+                            <div class="line" style="color: #a0aec0; font-size: 12px;">↑ Total interest you paid to bank in Year 1 on your loan</div>
+                            <div class="line separator">─────────────────────────────────────────</div>
+                            <div class="line"><span class="label">Income from House Property:</span> <span class="negative">${formatINR(data.incomeFromProperty)} (LOSS!)</span></div>
+                            <div class="line" style="color: #a0aec0; font-size: 12px;">↑ Negative means you have a LOSS! This is GOOD for tax savings!</div>
+                        </div>
+                        <div class="highlight-box" style="margin-top: 15px; background: #fff3cd; border-color: #ffc107;">
+                            <p style="color: #856404; font-size: 13px;">
+                                <strong>🔑 KEY INSIGHT:</strong> Since your interest (${formatINR(data.year1Interest)}) is MORE than your NAV (${formatINR(data.nav)}), you get a LOSS of ${formatINR(Math.abs(data.incomeFromProperty))}. This loss reduces your taxable salary!
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="step-card">
+                        <h4>Step 3: Calculate Tax Benefits (How Much You Actually Save)</h4>
+                        <p style="color: #666; font-size: 13px; margin-bottom: 15px;">
+                            <strong>What is this?</strong> The government allows you to set-off (reduce) up to ₹2 lakhs of this loss from your salary income. Any remaining loss can be carried forward for 8 years!
+                        </p>
+                        <div class="code-box">
+                            <div class="line"><span class="label">Total Loss Amount:</span> ${formatINR(Math.abs(data.incomeFromProperty))}</div>
+                            <div class="line" style="color: #a0aec0; font-size: 12px;">↑ The loss we calculated in Step 2</div>
+                            <div class="line" style="margin-top: 10px;"><span class="label">Maximum Set-off Allowed per Year:</span> ${formatINR(data.lossSetOff)}</div>
+                            <div class="line" style="color: #a0aec0; font-size: 12px;">↑ Government allows max ₹2,00,000 loss set-off against salary per year</div>
+                            ${data.lossCarryForward > 0 ? `
+                                <div class="line" style="margin-top: 10px;"><span class="label">Carry Forward to Next 8 Years:</span> <span style="color: #f59e0b;">${formatINR(data.lossCarryForward)}</span></div>
+                                <div class="line" style="color: #a0aec0; font-size: 12px;">↑ Remaining loss (${formatINR(Math.abs(data.incomeFromProperty))} - ${formatINR(data.lossSetOff)}) can be used in future years</div>
+                            ` : ''}
+                            <div class="line" style="margin-top: 15px; padding-top: 10px; border-top: 1px solid #4a5568;"></div>
+                            <div class="line"><span class="label">Your Tax Bracket:</span> ${data.taxBracket}%</div>
+                            <div class="line" style="color: #a0aec0; font-size: 12px;">↑ You pay ${data.taxBracket}% tax on income above ₹10 lakhs</div>
+                            <div class="line" style="margin-top: 10px;"><span class="label">Calculation:</span> <span class="highlight">${formatINR(data.lossSetOff)} × ${data.taxBracket}% = ${formatINR(data.taxSavings)}</span></div>
+                            <div class="line" style="color: #a0aec0; font-size: 12px;">↑ Since your taxable income reduced by ₹2L, you save ${data.taxBracket}% of it</div>
+                        </div>
+                        <div class="highlight-box" style="margin-top: 15px; background: #d4edda; border-color: #28a745;">
+                            <h4 style="color: #155724; font-size: 18px;">💰 TOTAL YEAR 1 TAX BENEFIT: ${formatINR(data.taxSavings)} 🎉</h4>
+                            <p style="color: #155724; font-size: 13px; margin-top: 10px;">
+                                <strong>What this means:</strong> You'll get ${formatINR(data.taxSavings)} back when filing your tax return! This effectively reduces your monthly out-of-pocket cost from ${formatINR(data.monthlyGap)} to ${formatINR(data.effectiveMonthlyCost)}.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="highlight-box" style="background: #e3f2fd; border-color: #2196f3;">
+                        <h4 style="color: #1565c0;">📚 Simple Summary for Dummies:</h4>
+                        <p style="color: #1565c0; font-size: 14px; line-height: 1.8;">
+                            1️⃣ You get <strong>${formatINR(data.monthlyRent)}/month</strong> rent = <strong>${formatINR(data.grossRent)}/year</strong><br>
+                            2️⃣ Government says "keep 30%" for expenses = You deduct <strong>${formatINR(data.standardDeduction)}</strong><br>
+                            3️⃣ So your "taxable rent" is only <strong>${formatINR(data.nav)}</strong><br>
+                            4️⃣ But you paid <strong>${formatINR(data.year1Interest)}</strong> interest to bank (more than taxable rent!)<br>
+                            5️⃣ This creates a LOSS of <strong>${formatINR(Math.abs(data.incomeFromProperty))}</strong><br>
+                            6️⃣ Government lets you reduce <strong>₹2L</strong> from your salary tax<br>
+                            7️⃣ At ${data.taxBracket}% tax rate, you save <strong>${formatINR(data.taxSavings)}</strong> 🎉<br>
+                            <br>
+                            <strong>Bottom line:</strong> The more interest you pay, the more tax you save (up to ₹2L loss per year)!
+                        </p>
+                    </div>
+                </div>
+            `;
+
+            // Yearly Breakdown
+            html += `
+                <div class="breakdown-section">
+                    <h3>📈 YEAR-WISE BREAKDOWN (${data.loanTenure} Years)</h3>
+                    <table class="year-table">
+                        <thead>
+                            <tr>
+                                <th>Year</th>
+                                <th>Interest Paid</th>
+                                <th>Principal Paid</th>
+                                <th>NAV</th>
+                                <th>Income/Loss</th>
+                                <th>Tax Saved</th>
+                                <th>Carry Forward</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+            `;
+
+            let cumulativeCarryForward = 0;
+            let totalTaxSaved = 0;
+
+            data.breakdown.forEach(year => {
+                const yearNav = data.nav;
+                const yearIncome = yearNav - year.interest;
+                let yearTaxSaved = 0;
+                let yearCarryForward = 0;
+
+                if (yearIncome < 0) {
+                    const loss = Math.abs(yearIncome);
+                    const setOff = Math.min(loss, 200000);
+                    yearTaxSaved = setOff * (data.taxBracket / 100);
+                    yearCarryForward = loss - setOff;
+                    cumulativeCarryForward += yearCarryForward;
+                    totalTaxSaved += yearTaxSaved;
+                }
+
+                html += `
+                    <tr>
+                        <td class="year-col">Year ${year.year}</td>
+                        <td>${formatINR(year.interest)}</td>
+                        <td>${formatINR(year.principal)}</td>
+                        <td>${formatINR(yearNav)}</td>
+                        <td class="${yearIncome < 0 ? 'negative' : 'positive'}">${formatINR(yearIncome)}</td>
+                        <td class="${yearTaxSaved > 0 ? 'positive' : ''}">${yearTaxSaved > 0 ? formatINR(yearTaxSaved) : '₹0'}</td>
+                        <td>${yearCarryForward > 0 ? formatINR(yearCarryForward) : '₹0'}</td>
+                    </tr>
+                `;
+            });
+
+            html += `
+                        </tbody>
+                    </table>
+
+                    <div class="summary-grid">
+                        <div class="summary-card">
+                            <div class="label">Total Tax Saved</div>
+                            <div class="value" style="color: #28a745;">${formatINR(totalTaxSaved)}</div>
+                        </div>
+                        <div class="summary-card">
+                            <div class="label">Total Interest Paid</div>
+                            <div class="value">${formatINR(data.emi * 12 * data.loanTenure - data.loanAmount)}</div>
+                        </div>
+                        <div class="summary-card">
+                            <div class="label">Cumulative Carry Forward</div>
+                            <div class="value">${formatINR(cumulativeCarryForward)}</div>
+                        </div>
+                        <div class="summary-card">
+                            <div class="label">Net Effective Cost</div>
+                            <div class="value">${formatINR(data.effectiveMonthlyCost * 12 * data.loanTenure)}</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            // Loan Comparison Section
+            const tenures = [5, 7, 10, 15, 20];
+            const comparisons = tenures.map(years => {
+                const emi = calculateEMI(data.loanAmount, data.interestRate, years);
+                const breakdown = calculateYearlyBreakdown(data.loanAmount, data.interestRate, years);
+                const totalInterest = (emi * 12 * years) - data.loanAmount;
+                const monthlyGap = emi - data.monthlyRent;
+                
+                let totalTaxSaved = 0;
+                breakdown.forEach(year => {
+                    const yearNav = data.nav;
+                    const yearIncome = yearNav - year.interest;
+                    if (yearIncome < 0) {
+                        const loss = Math.abs(yearIncome);
+                        const setOff = Math.min(loss, 200000);
+                        totalTaxSaved += setOff * (data.taxBracket / 100);
+                    }
+                });
+
+                const netCost = (monthlyGap * 12 * years) - totalTaxSaved;
+                const affordabilityScore = monthlyGap <= data.monthlyRent ? 100 : (data.monthlyRent / monthlyGap) * 100;
+
+                return {
+                    years,
+                    emi,
+                    monthlyGap,
+                    totalInterest,
+                    totalTaxSaved,
+                    netCost,
+                    affordabilityScore,
+                    netCostPerYear: netCost / years
+                };
+            });
+
+            // Find recommended tenure (best balance of affordability and net cost)
+            let recommendedTenure = comparisons[0];
+            comparisons.forEach(comp => {
+                // Affordable (gap < 2x rent) and lower net cost per year
+                if (comp.affordabilityScore > 50 && comp.netCostPerYear < recommendedTenure.netCostPerYear) {
+                    recommendedTenure = comp;
+                }
+            });
+
+            html += `
+                <div class="comparison-section">
+                    <h3>🔄 Compare Different Loan Tenures</h3>
+                    <p style="color: #666; margin-bottom: 20px; font-size: 14px;">
+                        See how different loan periods affect your monthly payment and total cost
+                    </p>
+                    <div class="comparison-grid">
+            `;
+
+            comparisons.forEach(comp => {
+                const isSelected = comp.years === data.loanTenure;
+                const isRecommended = comp.years === recommendedTenure.years;
+
+                html += `
+                    <div class="comparison-card ${isSelected ? 'selected' : ''} ${isRecommended ? 'recommended' : ''}">
+                        <h4>${comp.years}-Year Loan</h4>
+                        <div class="stat-row">
+                            <span class="stat-label">Monthly EMI</span>
+                            <span class="stat-value">${formatINR(comp.emi)}</span>
+                        </div>
+                        <div class="stat-row">
+                            <span class="stat-label">Your Monthly Cost</span>
+                            <span class="stat-value ${comp.monthlyGap > data.monthlyRent ? 'negative' : ''}">${formatINR(comp.monthlyGap)}</span>
+                        </div>
+                        <div class="stat-row">
+                            <span class="stat-label">Total Interest</span>
+                            <span class="stat-value">${formatINR(comp.totalInterest)}</span>
+                        </div>
+                        <div class="stat-row">
+                            <span class="stat-label">Tax Savings</span>
+                            <span class="stat-value positive">${formatINR(comp.totalTaxSaved)}</span>
+                        </div>
+                        <div class="stat-row">
+                            <span class="stat-label">Net Cost</span>
+                            <span class="stat-value">${formatINR(comp.netCost)}</span>
+                        </div>
+                        <div class="stat-row">
+                            <span class="stat-label">Per Year Cost</span>
+                            <span class="stat-value">${formatINR(comp.netCostPerYear)}</span>
+                        </div>
+                    </div>
+                `;
+            });
+
+            html += `
+                    </div>
+                </div>
+            `;
+
+            // Buy vs Loan Strategy Comparison
+            // Calculate Strategy A: Cash Purchase
+            const strategyA_investment = data.propertyPrice;
+            const strategyA_yearlyRent = data.yearlyRent;
+            const strategyA_nav = data.nav;
+            const strategyA_taxableIncome = strategyA_nav; // No interest deduction
+            const strategyA_yearlyTax = strategyA_taxableIncome * (data.taxBracket / 100);
+            const strategyA_netRent = strategyA_yearlyRent - strategyA_yearlyTax;
+            const strategyA_totalNetRent = strategyA_netRent * data.loanTenure;
+            const strategyA_propertyAppreciation = data.propertyPrice * 0.3; // 30% over tenure
+            const strategyA_finalPropertyValue = data.propertyPrice + strategyA_propertyAppreciation;
+            const strategyA_totalWealth = strategyA_finalPropertyValue + strategyA_totalNetRent;
+
+            // Calculate Strategy B: Loan + Investment
+            const strategyB_downPayment = data.downPayment;
+            const strategyB_loanAmount = data.loanAmount;
+            const strategyB_investmentAmount = data.totalCash - strategyB_downPayment;
+            const strategyB_totalEMI = data.emi * 12 * data.loanTenure;
+            const strategyB_totalInterest = strategyB_totalEMI - strategyB_loanAmount;
+            const strategyB_totalRent = data.yearlyRent * data.loanTenure;
+            
+            // Calculate total tax savings
+            let strategyB_totalTaxSaved = 0;
+            data.breakdown.forEach(year => {
+                const yearNav = data.nav;
+                const yearIncome = yearNav - year.interest;
+                if (yearIncome < 0) {
+                    const loss = Math.abs(yearIncome);
+                    const setOff = Math.min(loss, 200000);
+                    strategyB_totalTaxSaved += setOff * (data.taxBracket / 100);
+                }
+            });
+
+            const strategyB_outOfPocket = strategyB_totalEMI - strategyB_totalRent - strategyB_totalTaxSaved;
+            const strategyB_totalCost = strategyB_downPayment + strategyB_outOfPocket;
+            
+            // Investment returns
+            const strategyB_investmentFV = strategyB_investmentAmount * Math.pow(1 + data.investmentReturn / 100, data.loanTenure);
+            const strategyB_investmentGain = strategyB_investmentFV - strategyB_investmentAmount;
+            
+            const strategyB_propertyValue = strategyA_finalPropertyValue;
+            const strategyB_totalWealth = strategyB_propertyValue + strategyB_investmentFV;
+
+            const wealthDifference = strategyB_totalWealth - strategyA_totalWealth;
+            const isLoanBetter = wealthDifference > 0;
+
+            html += `
+                <div class="strategy-comparison">
+                    <h3>💰 BUY vs LOAN+INVEST Strategy Comparison</h3>
+                    <p style="color: #666; font-size: 14px; margin-bottom: 10px;">
+                        Comparing two strategies: Buy with cash (${formatINR(data.propertyPrice)}) vs Take loan and invest remaining (${formatINR(strategyB_investmentAmount)})
+                    </p>
+                    <p style="color: #856404; background: #fff3cd; padding: 12px; border-radius: 8px; font-size: 13px; margin-bottom: 20px;">
+                        <strong>⚡ Key Question:</strong> Will your investment returns (${data.investmentReturn}%) beat the loan interest cost (${data.interestRate}%)?
+                    </p>
+
+                    <div class="strategy-grid">
+                        <div class="strategy-card ${!isLoanBetter ? 'winner' : ''}">
+                            <h4>Strategy A: Cash Purchase</h4>
+                            <p style="text-align: center; color: #666; font-size: 13px; margin-bottom: 20px;">
+                                Buy property with ${formatINR(data.propertyPrice)} cash, no loan
+                            </p>
+
+                            <div class="wealth-display">
+                                <div class="label">Total Wealth After ${data.loanTenure} Years</div>
+                                <div class="amount">${formatINR(strategyA_totalWealth)}</div>
+                            </div>
+
+                            <div class="strategy-details">
+                                <div class="detail-item">
+                                    <span class="detail-label">Initial Investment</span>
+                                    <span class="detail-value">${formatINR(strategyA_investment)}</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Yearly Rent Received</span>
+                                    <span class="detail-value">${formatINR(strategyA_yearlyRent)}</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Tax on Rent (yearly)</span>
+                                    <span class="detail-value negative">-${formatINR(strategyA_yearlyTax)}</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Net Rent (${data.loanTenure} years)</span>
+                                    <span class="detail-value positive">${formatINR(strategyA_totalNetRent)}</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Property Value (after ${data.loanTenure}y)</span>
+                                    <span class="detail-value">${formatINR(strategyA_finalPropertyValue)}</span>
+                                </div>
+                                <div class="detail-item" style="border-top: 2px solid #667eea; padding-top: 15px; margin-top: 10px;">
+                                    <span class="detail-label"><strong>Total Wealth</strong></span>
+                                    <span class="detail-value" style="font-size: 18px; color: #667eea;">${formatINR(strategyA_totalWealth)}</span>
+                                </div>
+                            </div>
+
+                            <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin-top: 20px;">
+                                <p style="font-size: 13px; color: #666; line-height: 1.6;">
+                                    <strong>✅ Pros:</strong> No debt, no EMI stress, peace of mind<br>
+                                    <strong>❌ Cons:</strong> ${formatINR(data.propertyPrice)} locked, paying high tax on rent
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="strategy-card ${isLoanBetter ? 'winner' : ''}">
+                            <h4>Strategy B: Loan + Investment</h4>
+                            <p style="text-align: center; color: #666; font-size: 13px; margin-bottom: 20px;">
+                                Take ${formatINR(data.loanAmount)} loan, invest ${formatINR(strategyB_investmentAmount)} @ ${data.investmentReturn}%
+                            </p>
+
+                            <div class="wealth-display">
+                                <div class="label">Total Wealth After ${data.loanTenure} Years</div>
+                                <div class="amount">${formatINR(strategyB_totalWealth)}</div>
+                            </div>
+
+                            <div class="strategy-details">
+                                <div class="detail-item">
+                                    <span class="detail-label">Down Payment</span>
+                                    <span class="detail-value">${formatINR(strategyB_downPayment)}</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Investment Amount</span>
+                                    <span class="detail-value positive">${formatINR(strategyB_investmentAmount)}</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Total Interest Paid</span>
+                                    <span class="detail-value negative">-${formatINR(strategyB_totalInterest)}</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Tax Saved (${data.loanTenure} years)</span>
+                                    <span class="detail-value positive">+${formatINR(strategyB_totalTaxSaved)}</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Out of Pocket</span>
+                                    <span class="detail-value">${formatINR(strategyB_outOfPocket)}</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Investment Returns</span>
+                                    <span class="detail-value positive">+${formatINR(strategyB_investmentGain)}</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Investment Value</span>
+                                    <span class="detail-value">${formatINR(strategyB_investmentFV)}</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Property Value</span>
+                                    <span class="detail-value">${formatINR(strategyB_propertyValue)}</span>
+                                </div>
+                                <div class="detail-item" style="border-top: 2px solid #28a745; padding-top: 15px; margin-top: 10px;">
+                                    <span class="detail-label"><strong>Total Wealth</strong></span>
+                                    <span class="detail-value" style="font-size: 18px; color: #28a745;">${formatINR(strategyB_totalWealth)}</span>
+                                </div>
+                            </div>
+
+                            <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin-top: 20px;">
+                                <p style="font-size: 13px; color: #666; line-height: 1.6;">
+                                    <strong>✅ Pros:</strong> 3x leverage, investment compounds, tax benefits<br>
+                                    <strong>❌ Cons:</strong> EMI commitment, market risk on investments
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="comparison-insight">
+                        <h4>🎯 The Verdict: ${isLoanBetter ? 'Take the LOAN!' : 'Buy with CASH!'}</h4>
+                        <div class="gain">
+                            ${isLoanBetter ? '+' : ''}${formatINR(wealthDifference)}
+                        </div>
+                        <p style="text-align: center; font-size: 16px; color: #856404; margin-bottom: 20px;">
+                            <strong>Strategy B makes ${formatINR(Math.abs(wealthDifference))} ${isLoanBetter ? 'MORE' : 'LESS'} than Strategy A!</strong>
+                        </p>
+
+                        ${isLoanBetter ? `
+                            <ul>
+                                <li><strong>Leverage Power:</strong> You use bank's money (${formatINR(data.loanAmount)}) while your money (${formatINR(strategyB_investmentAmount)}) grows at ${data.investmentReturn}%</li>
+                                <li><strong>Investment Magic:</strong> Your ${formatINR(strategyB_investmentAmount)} becomes ${formatINR(strategyB_investmentFV)} (${formatINR(strategyB_investmentGain)} gain!)</li>
+                                <li><strong>Tax Arbitrage:</strong> Save ${formatINR(strategyB_totalTaxSaved)} on taxes vs paying ${formatINR(strategyA_yearlyTax * data.loanTenure)} in cash strategy</li>
+                                <li><strong>Returns Beat Cost:</strong> Investment returns (${data.investmentReturn}%) > Loan cost (${data.interestRate}%) after tax benefits</li>
+                                <li><strong>Liquidity:</strong> Keep ${formatINR(strategyB_investmentAmount)} in liquid investments (can access if needed)</li>
+                            </ul>
+
+                            <div style="background: white; padding: 20px; border-radius: 10px; margin-top: 20px; border: 2px solid #28a745;">
+                                <h5 style="color: #28a745; margin-bottom: 10px;">💡 SMART MOVE:</h5>
+                                <p style="color: #155724; font-size: 14px; line-height: 1.8;">
+                                    <strong>1.</strong> Pay ${formatINR(data.downPayment)} down payment<br>
+                                    <strong>2.</strong> Take ${formatINR(data.loanAmount)} loan @ ${data.interestRate}%<br>
+                                    <strong>3.</strong> Invest remaining ${formatINR(strategyB_investmentAmount)} in ${data.investmentReturn === 7 ? 'FD' : data.investmentReturn === 10 ? 'Conservative MF' : data.investmentReturn === 12 ? 'Balanced MF' : 'Equity MF'}<br>
+                                    <strong>4.</strong> Pay ₹${formatINR(data.emi)} EMI monthly (${formatINR(data.monthlyGap)} after rent)<br>
+                                    <strong>5.</strong> After ${data.loanTenure} years: Property + Investment = ${formatINR(strategyB_totalWealth)}!
+                                </p>
+                            </div>
+                        ` : `
+                            <ul>
+                                <li><strong>Investment Returns Too Low:</strong> ${data.investmentReturn}% returns don't beat ${data.interestRate}% loan cost</li>
+                                <li><strong>High Interest Cost:</strong> You'd pay ${formatINR(strategyB_totalInterest)} in interest over ${data.loanTenure} years</li>
+                                <li><strong>Peace of Mind:</strong> No debt, no EMI stress, own property outright</li>
+                                <li><strong>Risk-Free:</strong> No market risk, guaranteed rental income</li>
+                            </ul>
+
+                            <div style="background: white; padding: 20px; border-radius: 10px; margin-top: 20px; border: 2px solid #667eea;">
+                                <h5 style="color: #667eea; margin-bottom: 10px;">💡 RECOMMENDATION:</h5>
+                                <p style="color: #495057; font-size: 14px; line-height: 1.8;">
+                                    With only ${data.investmentReturn}% expected returns, it's better to buy with cash. However, if you can get ${Math.ceil(data.interestRate + 2)}%+ returns (through equity/MF), then loan strategy becomes profitable!<br><br>
+                                    <strong>Try changing "Expected Investment Return" to 12-15% and see the difference!</strong>
+                                </p>
+                            </div>
+                        `}
+                    </div>
+                </div>
+            `;
+
+            // Pros and Cons Section
+            const affordabilityRatio = (data.monthlyGap / data.monthlyRent) * 100;
+            const taxFreeYears = data.breakdown.filter(year => {
+                const yearNav = data.nav;
+                const yearIncome = yearNav - year.interest;
+                return yearIncome < 0;
+            }).length;
+
+            html += `
+                <div class="pros-cons-section">
+                    <h3>⚖️ Pros & Cons of ${data.loanTenure}-Year Loan</h3>
+                    <div class="pros-cons-grid">
+                        <div class="pros-box">
+                            <h4>✅ Advantages</h4>
+                            <ul>
+                                <li>Monthly EMI of ${formatINR(data.emi)} ${affordabilityRatio < 100 ? '(affordable!)' : ''}</li>
+                                <li>Rent covers ${Math.round((data.monthlyRent / data.emi) * 100)}% of EMI payment</li>
+                                <li>Tax savings of ${formatINR(data.taxSavings)} in Year 1</li>
+                                <li>${taxFreeYears} years of tax-free rental income</li>
+                                <li>After ${data.loanTenure} years, property worth ${formatINR(data.propertyPrice * 1.3)}+ (30% appreciation)</li>
+                                <li>Total wealth created: ${formatINR(data.propertyPrice * 1.3 + data.yearlyRent * data.loanTenure - (data.effectiveMonthlyCost * 12 * data.loanTenure))}</li>
+                                ${data.loanTenure >= 10 ? '<li>Longer tenure = lower EMI = better cash flow</li>' : ''}
+                                ${data.loanTenure <= 10 ? '<li>Shorter tenure = less total interest paid</li>' : ''}
+                                <li>Effective monthly cost only ${formatINR(data.effectiveMonthlyCost)} after tax benefits</li>
+                            </ul>
+                        </div>
+                        <div class="cons-box">
+                            <h4>⚠️ Things to Consider</h4>
+                            <ul>
+                                <li>Monthly commitment of ${formatINR(data.emi)} for ${data.loanTenure} years</li>
+                                <li>Need to contribute ${formatINR(data.monthlyGap)} from pocket every month</li>
+                                <li>If tenant leaves, you pay full EMI (${formatINR(data.emi)}) yourself</li>
+                                <li>Total interest: ${formatINR(data.emi * 12 * data.loanTenure - data.loanAmount)} over ${data.loanTenure} years</li>
+                                <li>Property maintenance costs not included in calculations</li>
+                                <li>Rent may not increase significantly in early years</li>
+                                ${data.loanTenure >= 15 ? '<li>Longer commitment = more total interest paid</li>' : ''}
+                                ${data.loanTenure <= 7 ? '<li>Higher EMI may strain monthly budget</li>' : ''}
+                                <li>Interest rate changes can affect EMI (if floating rate)</li>
+                                <li>Property value may not appreciate as expected</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            resultsDiv.innerHTML = html;
+            resultsDiv.classList.add('show');
+            resultsDiv.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    </script>
+	</body>
+	</html>
